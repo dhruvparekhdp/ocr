@@ -21,6 +21,7 @@ from docai.ingest import ParsedDocument
 from docai.settings import Settings, get_settings
 from docai.storage import UploadRejected, blob_path, extraction_path, parsed_path, store_upload
 from docai.tenants import find_by_api_key, tenant_schema
+from docai.v1 import router as v1_router
 
 MAX_FILES_PER_REQUEST = 200
 
@@ -46,6 +47,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="DocAI", version="0.1.0", lifespan=lifespan)
+app.include_router(v1_router)
 
 SessionDep = Annotated[Session, Depends(get_session)]
 SettingsDep = Annotated[Settings, Depends(get_settings)]
